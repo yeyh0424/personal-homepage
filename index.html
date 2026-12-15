@@ -142,6 +142,9 @@ section{max-width:1100px;margin:0 auto;padding:84px 20px}
 .work .chips .chip{font-size:11.5px;padding:3px 9px}
 .work-link{font-size:13px;font-weight:600}
 .work-link::after{content:" ↗"}
+.work-links{display:flex;gap:18px;flex-wrap:wrap;margin-top:auto}
+.work-link.gh{color:var(--muted)}
+.work-link.gh:hover{color:var(--accent)}
 .fun-sub{font-size:15px;color:var(--accent);letter-spacing:2px;margin:30px 0 16px}
 .fun-sub:first-of-type{margin-top:0}
 .badge.game{color:var(--accent);border:1px solid var(--card-border);background:var(--chip)}
@@ -324,7 +327,7 @@ footer{border-top:1px solid var(--card-border);padding:26px 20px;text-align:cent
 </main>
 
 <footer>
-  <span class="mono">&lt;YH/&gt;</span> · © <span id="year"></span> <span data-i18n="footer.name"></span> · <span data-i18n="footer.made"></span>
+  <span class="mono">&lt;YH/&gt;</span> · © <span id="year"></span> <span data-i18n="footer.name"></span> · <span data-i18n="footer.made"></span> · <a class="work-link" href="https://github.com/yeyh0424/personal-homepage" target="_blank" rel="noopener" data-i18n="footer.source"></a>
 </footer>
 <div id="toast"></div>
 
@@ -346,7 +349,7 @@ const I18N = {
   ["🔐","安全实践",["scrypt 密码哈希","HMAC 会话签名","IP 锁定与限流","HttpOnly Cookie","输入校验","安全响应头"]]],
   radar:"能力雷达",radarNote:"自评估 · 满分 100 · 基于项目实践"},
  works:{title:"作品集",sub:"以下均为本机自建项目：设计、开发、测试、部署、运维全程独立完成。带「公网」标记的站点可直接访问。",
-  public:"公网",protected:"访问码",local:"本机",visit:"访问站点",
+  public:"公网",protected:"访问码",local:"本机",visit:"访问站点",repo:"GitHub 仓库",
   list:{
    w1:["Python 代码发布网站","FastAPI + Pyodide 浏览器内运行 Python：1000 段示例、180 个模块、25 种字体、五语界面。"],
    w2:["问卷平台","150 种题型、300 套模板、十一语界面（含阿拉伯语 RTL）、测验自动判分、本地 AI 出题、审核与发布安全机制。"],
@@ -359,7 +362,8 @@ const I18N = {
    w9:["AIAS 案件网站","组织沿革与 80 个案件展示、注册审核、忘记密码、五语全量 i18n（1634 键）、案件语音朗读。"],
    w10:["微信自动回复 v2.1","只读数据库 + UIA 安全发送的桌面自动化，拒绝协议 Hook，324 项测试通过。"],
    w11:["MOSS 语音克隆服务","本机常驻语音服务：音色克隆朗读，已接入记账、问卷、公告、案件四站，含代理与缓存。"],
-   w12:["DSA 股票分析系统","本地化部署的股票分析 WebUI，Python 3.11 独立环境，依赖约束锁定可复现。"]}},
+   w12:["DSA 股票分析系统","本地化部署的股票分析 WebUI，Python 3.11 独立环境，依赖约束锁定可复现。"],
+   w13:["星境塔罗","78 牌五语塔罗占卜站：5 牌阵+规则解读引擎+本机 AI 深度解读，图鉴与每日打卡，纪录仅存浏览器本机。"]}},
  contact:{title:"联系我",big:"有想法？聊聊吧",p:"无论是技术交流、项目合作还是任何建议，都欢迎给我发邮件。",copy:"复制邮箱",copied:"邮箱已复制 ✓",
   social:"社交账号",socialSub:"技术同好欢迎加好友，麻烦备注来意。",open:"访问",send:"发邮件",
   pf:{github:"GitHub",qq:"QQ",wechat:"微信",line:"LINE",douyin:"抖音",ig:"Instagram",gmail:"Gmail"}},
@@ -376,7 +380,7 @@ const I18N = {
    v8:["手机没有 AI 怎么办","如果你的手机完全没有人工智能——反向思考的实用干货。"],
    v9:["AI 股票分析开源项目","自动分析行情、技术指标与资讯，定时推送报告，支持 A/港/美股——和我的 DSA 系统同好。"],
    v10:["漏洞挖掘实操","workBuddy + skill 的漏洞挖掘工作流演示，网络安全自学向。"]}},
- footer:{name:"叶宥宏",made:"本站由本人手工打造"}
+ footer:{name:"叶宥宏",made:"本站由本人手工打造",source:"本站源码"}
 },
 "zh-TW":{
  nav:{home:"首頁",about:"關於我",skills:"技能",works:"作品",fun:"遊戲·影視",contact:"聯繫"},
@@ -392,7 +396,7 @@ const I18N = {
   ["🔐","安全實踐",["scrypt 密碼雜湊","HMAC 會話簽名","IP 鎖定與限流","HttpOnly Cookie","輸入校驗","安全響應頭"]]],
   radar:"能力雷達",radarNote:"自評估 · 滿分 100 · 基於專案實踐"},
  works:{title:"作品集",sub:"以下均為本機自建專案：設計、開發、測試、部署、維運全程獨立完成。帶「公網」標記的站點可直接訪問。",
-  public:"公網",protected:"訪問碼",local:"本機",visit:"訪問站點",
+  public:"公網",protected:"訪問碼",local:"本機",visit:"訪問站點",repo:"GitHub 倉庫",
   list:{
    w1:["Python 程式碼發布網站","FastAPI + Pyodide 瀏覽器內運行 Python：1000 段示例、180 個模組、25 種字體、五語介面。"],
    w2:["問卷平台","150 種題型、300 套模板、十一語介面（含阿拉伯語 RTL）、測驗自動判分、本地 AI 出題、審核與發布安全機制。"],
@@ -405,7 +409,8 @@ const I18N = {
    w9:["AIAS 案件網站","組織沿革與 80 個案件展示、註冊審核、忘記密碼、五語全量 i18n（1634 鍵）、案件語音朗讀。"],
    w10:["微信自動回覆 v2.1","唯讀資料庫 + UIA 安全發送的桌面自動化，拒絕協議 Hook，324 項測試通過。"],
    w11:["MOSS 語音克隆服務","本機常駐語音服務：音色克隆朗讀，已接入記帳、問卷、公告、案件四站，含代理與快取。"],
-   w12:["DSA 股票分析系統","本地化部署的股票分析 WebUI，Python 3.11 獨立環境，依賴約束鎖定可複現。"]}},
+   w12:["DSA 股票分析系統","本地化部署的股票分析 WebUI，Python 3.11 獨立環境，依賴約束鎖定可複現。"],
+   w13:["星境塔羅","78 牌五語塔羅占卜站：5 牌陣+規則解讀引擎+本機 AI 深度解讀，圖鑑與每日打卡，紀錄僅存瀏覽器本機。"]}},
  contact:{title:"聯繫我",big:"有想法？聊聊吧",p:"無論是技術交流、專案合作還是任何建議，都歡迎給我發郵件。",copy:"複製郵箱",copied:"郵箱已複製 ✓",
   social:"社交帳號",socialSub:"技術同好歡迎加好友，麻煩備註來意。",open:"訪問",send:"發郵件",
   pf:{github:"GitHub",qq:"QQ",wechat:"微信",line:"LINE",douyin:"抖音",ig:"Instagram",gmail:"Gmail"}},
@@ -422,7 +427,7 @@ const I18N = {
    v8:["手機沒有 AI 怎麼辦","如果你的手機完全沒有人工智慧——反向思考的實用乾貨。"],
    v9:["AI 股票分析開源專案","自動分析行情、技術指標與資訊，定時推送報告，支援 A/港/美股——和我的 DSA 系統同好。"],
    v10:["漏洞挖掘實操","workBuddy + skill 的漏洞挖掘工作流演示，網路安全自學向。"]}},
- footer:{name:"葉宥宏",made:"本站由本人手工打造"}
+ footer:{name:"葉宥宏",made:"本站由本人手工打造",source:"本站源碼"}
 },
 "en":{
  nav:{home:"Home",about:"About",skills:"Skills",works:"Projects",fun:"Play & Watch",contact:"Contact"},
@@ -438,7 +443,7 @@ const I18N = {
   ["🔐","Security",["scrypt Hashing","HMAC Sessions","IP Lockout & Rate Limits","HttpOnly Cookies","Input Validation","Security Headers"]]],
   radar:"Capability Radar",radarNote:"Self-assessed · out of 100 · grounded in shipped projects"},
  works:{title:"Projects",sub:"All projects below are self-built on my own machine — design, development, testing, deployment and operations done independently. Sites marked \"Public\" are directly accessible.",
-  public:"Public",protected:"Access Code",local:"Local",visit:"Visit Site",
+  public:"Public",protected:"Access Code",local:"Local",visit:"Visit Site",repo:"GitHub Repo",
   list:{
    w1:["Python Code Hub","FastAPI + Pyodide running Python in the browser: 1,000 examples, 180 modules, 25 fonts, 5-language UI."],
    w2:["Polls Platform","150 question types, 300 templates, 11 languages (incl. Arabic RTL), auto-graded quizzes, local AI generation, review & publishing safeguards."],
@@ -451,7 +456,8 @@ const I18N = {
    w9:["AIAS Case Site","Org history & 80 cases, registration review, password reset, full 5-language i18n (1,634 keys), case voice reading."],
    w10:["WeChat Auto-Reply v2.1","Desktop automation via read-only DB + UIA safe sending — no protocol hooks; 324 tests passing."],
    w11:["MOSS Voice Service","Resident local voice-cloning service powering 4 sites (ledger, polls, notices, cases) with proxy, cooldown & caching."],
-   w12:["DSA Stock Analysis","Locally deployed stock-analysis WebUI on an isolated Python 3.11 env with pinned, reproducible dependencies."]}},
+   w12:["DSA Stock Analysis","Locally deployed stock-analysis WebUI on an isolated Python 3.11 env with pinned, reproducible dependencies."],
+   w13:["Starfield Tarot","Tarot site with 78 cards in 5 languages: 5 spreads, rule-based engine + local-AI deep readings, card library & daily check-in; records stay in your browser."]}},
  contact:{title:"Contact",big:"Got an idea? Let's talk",p:"Tech discussions, collaboration or any feedback — feel free to email me.",copy:"Copy Email",copied:"Email copied ✓",
   social:"Social",socialSub:"Fellow builders welcome — please mention how you found me.",open:"Open",send:"Email",
   pf:{github:"GitHub",qq:"QQ",wechat:"WeChat",line:"LINE",douyin:"Douyin",ig:"Instagram",gmail:"Gmail"}},
@@ -468,7 +474,7 @@ const I18N = {
    v8:["A Phone Without AI?","What if your phone had zero AI — a contrarian practical take."],
    v9:["AI Stock Analysis (OSS)","Auto-analyzes quotes, indicators and news with scheduled reports for CN/HK/US markets — kindred to my DSA build."],
    v10:["Bug Hunting in Practice","A workBuddy + skill workflow demo for vulnerability discovery — self-taught security."]}},
- footer:{name:"Ye Youhong",made:"Handcrafted by myself"}
+ footer:{name:"Ye Youhong",made:"Handcrafted by myself",source:"Source on GitHub"}
 },
 "ja":{
  nav:{home:"ホーム",about:"私について",skills:"スキル",works:"作品",fun:"ゲーム・映画",contact:"連絡先"},
@@ -484,7 +490,7 @@ const I18N = {
   ["🔐","セキュリティ",["scryptハッシュ","HMACセッション","IPロック・レート制限","HttpOnly Cookie","入力検証","セキュリティヘッダ"]]],
   radar:"スキルレーダー",radarNote:"自己評価・100点満点・プロジェクト実績に基づく"},
  works:{title:"作品集",sub:"以下はすべて自分のマシンで構築したプロジェクトです。設計・開発・テスト・デプロイ・運用をすべて独立完成。「公開」マークのサイトは直接アクセスできます。",
-  public:"公開",protected:"アクセスコード",local:"ローカル",visit:"サイトへ",
+  public:"公開",protected:"アクセスコード",local:"ローカル",visit:"サイトへ",repo:"GitHub リポジトリ",
   list:{
    w1:["Pythonコード公開サイト","FastAPI + Pyodideでブラウザ内Python実行：1,000例・180モジュール・25フォント・5言語UI。"],
    w2:["アンケートプラットフォーム","150問型・300テンプレート・11言語（アラビア語RTL含む）・自動採点・ローカルAI出題・審査と公開保護。"],
@@ -497,7 +503,8 @@ const I18N = {
    w9:["AIAS案件サイト","組織沿革と80案件・登録審査・パスワード再設定・5言語完全i18n（1,634キー）・案件音声読み上げ。"],
    w10:["WeChat自動返信 v2.1","読み取り専用DB + UIA安全送信のデスクトップ自動化。プロトコルHook不使用、324テスト合格。"],
    w11:["MOSS音声クローン","常駐ローカル音声サービス：4サイト（家計簿・アンケート・告知・案件）に接続、プロキシとキャッシュ付き。"],
-   w12:["DSA株式分析","ローカル配備の株式分析WebUI、Python 3.11独立環境、依存固定で再現可能。"]}},
+   w12:["DSA株式分析","ローカル配備の株式分析WebUI、Python 3.11独立環境、依存固定で再現可能。"],
+   w13:["星境タロット","78枚×5言語のタロット占いサイト：5スプレッド+ルール解読エンジン+ローカルAI深層解読、図鑑と毎日チェックイン、記録はブラウザ本地のみ。"]}},
  contact:{title:"連絡先",big:"アイデアがありますか？",p:"技術交流・協力・ご意見など、お気軽にメールください。",copy:"メールをコピー",copied:"コピーしました ✓",
   social:"SNS・連絡先",socialSub:"技術仲間歓迎。追加時は一言そえてください。",open:"開く",send:"メール送信",
   pf:{github:"GitHub",qq:"QQ",wechat:"WeChat",line:"LINE",douyin:"抖音（Douyin）",ig:"Instagram",gmail:"Gmail"}},
@@ -514,7 +521,7 @@ const I18N = {
    v8:["スマホにAIがなかったら","もしスマホからAIが全部なくなったら？逆転の発想の実用ノウハウ。"],
    v9:["AI株式分析OSS","相場・指標・ニュースを自動分析し定期レポート配信、中国/香港/米国株対応——自作DSAと同じ発想。"],
    v10:["脆弱性発掘の実践","workBuddy + skill による脆弱性発掘ワークフローの実演、セキュリティ自学向け。"]}},
- footer:{name:"葉宥宏",made:"本人による手作りサイト"}
+ footer:{name:"葉宥宏",made:"本人による手作りサイト",source:"サイトのソース"}
 },
 "ko":{
  nav:{home:"홈",about:"소개",skills:"기술",works:"작품",fun:"게임·영상",contact:"연락처"},
@@ -530,7 +537,7 @@ const I18N = {
   ["🔐","보안",["scrypt 해시","HMAC 세션","IP 잠금·속도 제한","HttpOnly Cookie","입력 검증","보안 헤더"]]],
   radar:"역량 레이더",radarNote:"자기 평가 · 100점 만점 · 프로젝트 실전 기반"},
  works:{title:"작품집",sub:"아래는 모두 제 컴퓨터에서 직접 구축한 프로젝트입니다. 설계·개발·테스트·배포·운영 전 과정을 독립적으로 완성했습니다. 「공개」 표시 사이트는 바로 접속 가능합니다.",
-  public:"공개",protected:"접근 코드",local:"로컬",visit:"사이트 방문",
+  public:"공개",protected:"접근 코드",local:"로컬",visit:"사이트 방문",repo:"GitHub 저장소",
   list:{
    w1:["Python 코드 사이트","FastAPI + Pyodide 브라우저 내 Python 실행: 예제 1,000개·모듈 180개·폰트 25종·5개 언어 UI."],
    w2:["설문 플랫폼","문항 유형 150종·템플릿 300종·11개 언어(아랍어 RTL 포함)·자동 채점·로컬 AI 출제·심사 및 게시 보호."],
@@ -543,7 +550,8 @@ const I18N = {
    w9:["AIAS 사건 사이트","조직 연혁과 80개 사건·등록 심사·비밀번호 재설정·5개 언어 전체 i18n(1,634키)·사건 음성 낭독."],
    w10:["위챗 자동응답 v2.1","읽기 전용 DB + UIA 안전 전송 데스크톱 자동화. 프로토콜 Hook 미사용, 테스트 324개 통과."],
    w11:["MOSS 음성 클론","상주 로컬 음성 서비스: 4개 사이트(가계부·설문·공지·사건) 연동, 프록시와 캐시 포함."],
-   w12:["DSA 주식 분석","로컬 배포 주식 분석 WebUI, Python 3.11 독립 환경, 의존성 고정으로 재현 가능."]}},
+   w12:["DSA 주식 분석","로컬 배포 주식 분석 WebUI, Python 3.11 독립 환경, 의존성 고정으로 재현 가능."],
+   w13:["성경 타로","78카드 5개 언어 타로 점 사이트: 5스프레드+규칙 해석 엔진+로컬 AI 심층 해석, 도감과 매일 체크인, 기록은 브라우저에만 저장."]}},
  contact:{title:"연락처",big:"아이디어가 있으신가요?",p:"기술 교류·협업·제안 등 무엇이든 이메일로 연락 주세요.",copy:"이메일 복사",copied:"복사되었습니다 ✓",
   social:"소셜 계정",socialSub:"기술 동호인 환영 — 추가 시 출처를 남겨 주세요.",open:"열기",send:"메일 보내기",
   pf:{github:"GitHub",qq:"QQ",wechat:"위챗",line:"LINE",douyin:"더우인",ig:"Instagram",gmail:"Gmail"}},
@@ -560,24 +568,25 @@ const I18N = {
    v8:["폰에 AI가 없다면?","휴대폰에 인공지능이 전혀 없다면? — 역발상 실용 팁."],
    v9:["AI 주식 분석 오픈소스","시세·지표·뉴스 자동 분석에 정기 리포트까지 — A주/홍콩/미국 증시 지원, 내 DSA와 같은 방향."],
    v10:["취약점 발굴 실전","workBuddy + skill 취약점 발굴 워크플로 시연 — 보안 독학용."]}},
- footer:{name:"예유홍",made:"본인이 직접 만든 사이트"}
+ footer:{name:"예유홍",made:"본인이 직접 만든 사이트",source:"사이트 소스"}
 }
 };
 
-/* work metadata: icon, tags, status, url */
+/* work metadata: icon, tags, status, url, github repo */
 const WORK_META = [
- ["w1","🐍",["FastAPI","Pyodide","SQLite"],"public","https://zzurvanaes.info"],
- ["w2","📋",["Python","11-lang i18n","Ollama"],"public","https://polls.zzurvanaes.info"],
- ["w3","💬",["LoRA","QLoRA","Node.js"],"public","https://chat.zzurvanaes.info"],
- ["w4","💰",["Python","SQLite","675 tests"],"public","https://ledger.zzurvanaes.info"],
- ["w5","🎄",["Python","SQLite","OG Cards"],"public","https://tree.zzurvanaes.info"],
- ["w6","🔳",["Node.js","scrypt","HMAC"],"public","https://qr.zzurvanaes.info"],
- ["w7","☂️",["Node.js","MOSS TTS","Gateway"],"protected","https://umbrella.zzurvanaes.info"],
- ["w8","📰",["AI","WebSocket","OpenAI"],"protected","https://newsdocs.zzurvanaes.info"],
- ["w9","🏛️",["Node.js","5-lang i18n","MOSS TTS"],"protected","https://aias.zzurvanaes.info"],
- ["w10","💬",["Python","UIA","324 tests"],"local",null],
- ["w11","🎙️",["TTS","Whisper","CUDA"],"local",null],
- ["w12","📈",["Python 3.11","WebUI","venv"],"local",null]
+ ["w1","🐍",["FastAPI","Pyodide","SQLite"],"public","https://zzurvanaes.info","https://github.com/yeyh0424/python-code-hub"],
+ ["w2","📋",["Python","11-lang i18n","Ollama"],"public","https://polls.zzurvanaes.info","https://github.com/yeyh0424/polls-platform"],
+ ["w3","💬",["LoRA","QLoRA","Node.js"],"public","https://chat.zzurvanaes.info","https://github.com/yeyh0424/zhixing-chat"],
+ ["w4","💰",["Python","SQLite","675 tests"],"public","https://ledger.zzurvanaes.info","https://github.com/yeyh0424/smart-ledger"],
+ ["w5","🎄",["Python","SQLite","OG Cards"],"public","https://tree.zzurvanaes.info","https://github.com/yeyh0424/xmas-tree-blessing"],
+ ["w6","🔳",["Node.js","scrypt","HMAC"],"public","https://qr.zzurvanaes.info","https://github.com/yeyh0424/qr-portal"],
+ ["w7","☂️",["Node.js","MOSS TTS","Gateway"],"protected","https://umbrella.zzurvanaes.info",null],
+ ["w8","📰",["AI","WebSocket","OpenAI"],"protected","https://newsdocs.zzurvanaes.info",null],
+ ["w9","🏛️",["Node.js","5-lang i18n","MOSS TTS"],"protected","https://aias.zzurvanaes.info",null],
+ ["w10","💬",["Python","UIA","324 tests"],"local",null,null],
+ ["w11","🎙️",["TTS","Whisper","CUDA"],"local",null,null],
+ ["w12","📈",["Python 3.11","WebUI","venv"],"local",null,null],
+ ["w13","🔮",["Node.js","78 cards × 5-lang","Ollama"],"public","https://tarot.zzurvanaes.info","https://github.com/yeyh0424/tarot-site"]
 ];
 const SKILL_COUNT = 6;
 /* 雷达自评估（与 skills.cats 顺序对应：AI/后端/前端/运维/自动化/安全） */
@@ -687,14 +696,15 @@ function render(){
     return g;
   })();
   /* works */
-  $("#workGrid").innerHTML = WORK_META.map(([id,ic,tags,status,url])=>{
+  $("#workGrid").innerHTML = WORK_META.map(([id,ic,tags,status,url,repo])=>{
     const [name,desc] = L.works.list[id];
     const badge = `<span class="badge ${status}">${esc(L.works[status])}</span>`;
     const link = url ? `<a class="work-link" href="${url}" target="_blank" rel="noopener">${esc(L.works.visit)}</a>` : "";
+    const gh = repo ? `<a class="work-link gh" href="${repo}" target="_blank" rel="noopener">🐙 ${esc(L.works.repo)}</a>` : "";
     return `<div class="card work reveal">
       <div class="work-top"><div class="wic">${ic}</div><h3>${esc(name)}</h3>${badge}</div>
       <p>${esc(desc)}</p>
-      <div class="chips">${tags.map(x=>`<span class="chip mono">${esc(x)}</span>`).join("")}</div>${link}</div>`;
+      <div class="chips">${tags.map(x=>`<span class="chip mono">${esc(x)}</span>`).join("")}</div>${link||gh?`<div class="work-links">${link}${gh}</div>`:""}</div>`;
   }).join("");
   /* games & films */
   $("#gameGrid").innerHTML = GAME_META.map(([id,ic,tags,gid])=>{
