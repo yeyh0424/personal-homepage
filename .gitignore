@@ -1,0 +1,11 @@
+# 运行时数据与密钥（勿提交）
+logs/
+*.log
+.env
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+# Node
+node_modules/
