@@ -1,0 +1,17 @@
+{
+  "_doc": "各專案測試數的唯一事實來源。任何站點升級測試數後：1) 改這裡的數字 2) 在個人介紹站目錄跑 node sync-stats.cjs —— 自動同步 WORK_META 徽章、hero 統計、head SEO 與五語 seo.desc 的機械數字；works 描述/about.p3/timeline 等散文數字只報告漂移（exit 1），需手工改文案後重跑。badge 欄位僅在徽章數與總測試數不同時填（如 mbti 徽章只計無頭 123）。",
+  "updated": "2026-12-28",
+  "projects": {
+    "w4":  { "name": "智能记账站", "tests": 832 },
+    "w10": { "name": "微信自动回复", "tests": 324 },
+    "w13": { "name": "星境塔罗", "tests": 224 },
+    "w14": { "name": "新年祝福灯墙", "tests": 408 },
+    "w15": { "name": "贪吃蛇进化版", "tests": 332 },
+    "w16": { "name": "MBTI 人格测试", "tests": 182, "badge": 123 },
+    "w17": { "name": "数字生命小暖", "tests": 892 },
+    "w18": { "name": "点餐系统", "tests": 842 },
+    "w19": { "name": "中央回馈中心", "tests": 262 },
+    "w20": { "name": "安全体检中心", "tests": 370 },
+    "w21": { "name": "移动告警 App", "tests": 71 }
+  }
+}

@@ -56,6 +56,22 @@ function loadAvatar() {
   return avatarCache;
 }
 
+// 其他圖片資產（avatar.webp / og.png）：同样 mtime+size 快取，已壓縮不再 gzip
+const imgCache = {};
+function loadImage(name) {
+  const file = path.join(ROOT, name);
+  const st = fs.statSync(file);
+  const key = st.mtimeMs + ':' + st.size;
+  if (!imgCache[name] || imgCache[name].key !== key) {
+    imgCache[name] = {
+      key,
+      raw: fs.readFileSync(file),
+      etag: '"' + crypto.createHash('sha1').update(key).digest('hex').slice(0, 16) + '"'
+    };
+  }
+  return imgCache[name];
+}
+
 function isHttps(req) { return (req.headers['x-forwarded-proto'] || '').split(',')[0].trim() === 'https'; }
 
 // 作品卡狀態燈：探測各公網站健康端點（與巡檢 check-external-health 同端點；
@@ -144,6 +160,23 @@ const server = http.createServer((req, res) => {
       'Content-Length': av.raw.length
     }, base));
     return res.end(req.method === 'HEAD' ? undefined : av.raw);
+  }
+
+  if (url.pathname === '/avatar.webp' || url.pathname === '/og.png') {
+    let im;
+    try { im = loadImage(url.pathname.slice(1)); }
+    catch (e) { res.writeHead(404, base); return res.end(); }
+    if (req.headers['if-none-match'] === im.etag) {
+      res.writeHead(304, Object.assign({ ETag: im.etag, 'Cache-Control': 'no-cache' }, base));
+      return res.end();
+    }
+    res.writeHead(200, Object.assign({
+      'Content-Type': url.pathname.endsWith('.webp') ? 'image/webp' : 'image/png',
+      'Cache-Control': 'no-cache',
+      ETag: im.etag,
+      'Content-Length': im.raw.length
+    }, base));
+    return res.end(req.method === 'HEAD' ? undefined : im.raw);
   }
 
   if (url.pathname === '/' || url.pathname === '/index.html') {

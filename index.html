@@ -3,9 +3,28 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="叶宥宏 · AI架构工程师 · 个人主页">
+<meta name="description" content="叶宥宏的个人主页：AI 架构工程师、资讯管理系大学生。21 个自建项目、13 个公网站点、累计 4000+ 项测试；本地大模型微调（LoRA/QLoRA）、全栈开发与 Cloudflare Tunnel 部署运维实践。">
+<meta name="author" content="叶宥宏">
+<link rel="canonical" href="https://about.zzurvanaes.info/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="叶宥宏 · 个人主页">
+<meta property="og:title" content="叶宥宏 · AI架构工程师">
+<meta property="og:description" content="叶宥宏的个人主页：AI 架构工程师、资讯管理系大学生。21 个自建项目、13 个公网站点、累计 4000+ 项测试；本地大模型微调（LoRA/QLoRA）、全栈开发与 Cloudflare Tunnel 部署运维实践。">
+<meta property="og:url" content="https://about.zzurvanaes.info/">
+<meta property="og:image" content="https://about.zzurvanaes.info/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="叶宥宏 · AI架构工程师">
+<meta name="twitter:description" content="叶宥宏的个人主页：AI 架构工程师、资讯管理系大学生。21 个自建项目、13 个公网站点、累计 4000+ 项测试；本地大模型微调（LoRA/QLoRA）、全栈开发与 Cloudflare Tunnel 部署运维实践。">
+<meta name="twitter:image" content="https://about.zzurvanaes.info/og.png">
 <title>叶宥宏 · AI架构工程师</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preload" as="image" href="/avatar.webp">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"叶宥宏","alternateName":["葉宥宏","Ye You-Hong"],"jobTitle":"AI 架构工程师","description":"AI 架构工程师、资讯管理系大学生；21 个自建项目、13 个公网站点、累计 4000+ 项测试。","url":"https://about.zzurvanaes.info/","image":"https://about.zzurvanaes.info/avatar.png","email":"mailto:yeyh0424@qq.com","sameAs":["https://github.com/yeyh0424","https://www.instagram.com/yeyouhong7"],"knowsAbout":["LLM Fine-tuning","LoRA","QLoRA","Full-stack Development","Cloudflare Tunnel","Test-driven Development","Android Native"]}
+</script>
 <style>
 :root{
   --bg:#070b14; --bg2:#0c1220; --card:#0e1626cc; --card-border:#1e2a44;
@@ -97,6 +116,11 @@ section{max-width:1100px;margin:0 auto;padding:84px 20px}
   backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:var(--shadow);transition:border-color .25s,transform .25s,background .35s}
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
 .reveal.visible{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  *{transition-duration:.01ms !important;animation-duration:.01ms !important;animation-iteration-count:1 !important}
+}
 
 /* about */
 .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:26px}
@@ -234,7 +258,7 @@ footer{border-top:1px solid var(--card-border);padding:26px 20px;text-align:cent
   <div class="hero-in">
     <div class="avatar">
       <div class="ring"></div>
-      <img src="/avatar.png" alt="YH" width="132" height="132"
+      <img src="/avatar.webp" alt="YH" width="132" height="132"
         onerror="this.style.display='none';document.getElementById('avatarFallback').style.display='block'">
       <svg id="avatarFallback" viewBox="0 0 120 120" aria-hidden="true" style="display:none">
         <defs>
@@ -336,6 +360,7 @@ footer{border-top:1px solid var(--card-border);padding:26px 20px;text-align:cent
     <div class="mail-row">
       <a class="mail-box mono" href="mailto:yeyh0424@qq.com">yeyh0424@qq.com</a>
       <button class="btn btn-o" id="copyBtn" data-copy="yeyh0424@qq.com" data-i18n="contact.copy"></button>
+      <button class="btn btn-o" id="resumeBtn" data-i18n="contact.resumeBtn"></button>
     </div>
   </div>
   <h3 class="fun-sub mono reveal" style="text-align:center" data-i18n="contact.social"></h3>
@@ -391,7 +416,8 @@ const I18N = {
    w19:["中央反馈中心","全站反馈集中收集站：13 站 💬 悬浮入口一行接入，五语提交+12 位查询码进度追踪；个人中心注册认领+未读红点+10 分钟编辑撤回+导出；管理台回复/批量处理/备注/趋势 SVG/审计日志/回收站 30 天/截图灯箱；外部站镜像归集+桌面吐司与 MOSS 语音提醒，Node 零依赖+SQLite WAL，262 项测试。"],
    w20:["网站安全体检中心","本机 15 站安全巡检平台：黑盒无害探测+白盒静态规则，修复闸门（备份→diff 预览→授权→自动重扫，整批回滚）；防火墙审计与授权封禁、双杀软状态+静态签名+源码 SHA256 完整性基线、上传监控/登入爆破分析/密钥扫描/CSP 分级/OSV 依赖审计/GitHub 泄漏闸门（19 仓 0 告警）；评分趋势+周环比+零依赖 xlsx 报告，每周体检+4 小时巡检+周日深度扫描，370 断言。"],
    w21:["体检中心移动告警 App","纯原生 Android 告警客户端（零 WebView 零第三方库，53.8KB APK）+专属公网隧道 Token 网关：前台服务轮询+水位通知不补弹历史，高危 heads-up 点通知直达，单条/批量标记已处理回写中心，离线缓存+开机自启；Android 14 模拟器全流程实测，网关 34+逻辑 37 共 71 项测试。"]}},
- contact:{title:"联系我",big:"有想法？聊聊吧",p:"无论是技术交流、项目合作还是任何建议，都欢迎给我发邮件。",copy:"复制邮箱",copied:"邮箱已复制 ✓",
+ seo:{desc:"叶宥宏的个人主页：AI 架构工程师、资讯管理系大学生。21 个自建项目、13 个公网站点、累计 4000+ 项测试；本地大模型微调（LoRA/QLoRA）、全栈开发与 Cloudflare Tunnel 部署运维实践。"},
+ contact:{title:"联系我",big:"有想法？聊聊吧",p:"无论是技术交流、项目合作还是任何建议，都欢迎给我发邮件。",copy:"复制邮箱",copied:"邮箱已复制 ✓",resumeBtn:"导出履历 Word",resumeToast:"履历已导出 ✓",
   social:"社交账号",socialSub:"技术同好欢迎加好友，麻烦备注来意。",open:"访问",send:"发邮件",
   pf:{github:"GitHub",qq:"QQ",wechat:"微信",line:"LINE",douyin:"抖音",ig:"Instagram",gmail:"Gmail"}},
  fun:{title:"游戏 · 影视",sub:"代码之外的另一面：正在玩的游戏与喜欢的影视收藏。",games:"🎮 我在玩",films:"🎬 我喜欢",gameBadge:"游戏中",movie:"电影",video:"视频",note:"图文",copyId:"复制 ID",idCopied:"ID 已复制 ✓",watch:"观看",
@@ -443,7 +469,8 @@ const I18N = {
    w19:["中央回饋中心","全站回饋集中收集站：13 站 💬 懸浮入口一行接入，五語提交+12 位查詢碼進度追蹤；個人中心註冊認領+未讀紅點+10 分鐘編輯撤回+匯出；管理台回覆/批量處理/備註/趨勢 SVG/審計日誌/回收站 30 天/截圖燈箱；外部站鏡像歸集+桌面吐司與 MOSS 語音提醒，Node 零依賴+SQLite WAL，262 項測試。"],
    w20:["網站安全體檢中心","本機 15 站安全巡檢平台：黑盒無害探測+白盒靜態規則，修復閘門（備份→diff 預覽→授權→自動重掃，整批回滾）；防火牆審計與授權封禁、雙殺軟狀態+靜態簽名+源碼 SHA256 完整性基線、上傳監控/登入爆破分析/密鑰掃描/CSP 分級/OSV 依賴審計/GitHub 洩漏閘門（19 倉 0 告警）；評分趨勢+週環比+零依賴 xlsx 報告，每週體檢+4 小時巡檢+週日深度掃描，370 斷言。"],
    w21:["體檢中心移動告警 App","純原生 Android 告警客戶端（零 WebView 零第三方庫，53.8KB APK）+專屬公網隧道 Token 閘道：前台服務輪詢+水位通知不補彈歷史，高危 heads-up 點通知直達，單條/批量標記已處理回寫中心，離線快取+開機自啟；Android 14 模擬器全流程實測，閘道 34+邏輯 37 共 71 項測試。"]}},
- contact:{title:"聯繫我",big:"有想法？聊聊吧",p:"無論是技術交流、專案合作還是任何建議，都歡迎給我發郵件。",copy:"複製郵箱",copied:"郵箱已複製 ✓",
+ seo:{desc:"葉宥宏的個人主頁：AI 架構工程師、資訊管理系大學生。21 個自建專案、13 個公網站點、累計 4000+ 項測試；本地大模型微調（LoRA/QLoRA）、全端開發與 Cloudflare Tunnel 部署維運實踐。"},
+ contact:{title:"聯繫我",big:"有想法？聊聊吧",p:"無論是技術交流、專案合作還是任何建議，都歡迎給我發郵件。",copy:"複製郵箱",copied:"郵箱已複製 ✓",resumeBtn:"匯出履歷 Word",resumeToast:"履歷已匯出 ✓",
   social:"社交帳號",socialSub:"技術同好歡迎加好友，麻煩備註來意。",open:"訪問",send:"發郵件",
   pf:{github:"GitHub",qq:"QQ",wechat:"微信",line:"LINE",douyin:"抖音",ig:"Instagram",gmail:"Gmail"}},
  fun:{title:"遊戲 · 影視",sub:"程式碼之外的另一面：正在玩的遊戲與喜歡的影視收藏。",games:"🎮 我在玩",films:"🎬 我喜歡",gameBadge:"遊戲中",movie:"電影",video:"影片",note:"圖文",copyId:"複製 ID",idCopied:"ID 已複製 ✓",watch:"觀看",
@@ -495,7 +522,8 @@ const I18N = {
    w19:["Central Feedback Hub","Fleet-wide feedback collection: one-line 💬 floating widget on 13 sites, 5-language submission + 12-hex lookup-code progress; personal center with sign-up claim, unread badges, 10-minute edit/withdraw and export; admin console with replies, bulk actions, memos, trend SVG, audit log, 30-day trash and screenshot lightbox; external-site mirroring + desktop toast & MOSS voice alerts — native Node zero-dependency + SQLite WAL, 262 tests."],
    w20:["Security Scan Center","Local security platform patrolling 15 sites: harmless black-box probing + white-box static rules, gated remediation (backup → diff preview → authorize → auto re-scan, batch rollback); firewall audit & authorized blocking, dual-AV status + static signatures + SHA-256 source-integrity baseline, upload watching, login brute-force analysis, secret scanning, CSP grading, OSV dependency audit, GitHub leak gate (19 repos, 0 alerts); score trends + weekly diff + zero-dependency xlsx reports; weekly full scan + 4-hourly patrol + Sunday deep scan — 370 assertions."],
    w21:["Scan Center Mobile Alerts","Pure-native Android alert client (zero WebView, zero third-party libs, 53.8 KB APK) + token-authenticated gateway over a dedicated public tunnel: foreground-service polling with watermark notifications (no history replay), high-severity heads-up that opens the app, single/bulk acknowledge written back to the center, offline cache + boot start; full-flow tested on an Android 14 emulator — 34 gateway + 37 logic = 71 tests."]}},
- contact:{title:"Contact",big:"Got an idea? Let's talk",p:"Tech discussions, collaboration or any feedback — feel free to email me.",copy:"Copy Email",copied:"Email copied ✓",
+ seo:{desc:"Personal homepage of Ye You-Hong, AI architecture engineer and Information Management undergraduate: 21 self-built projects, 13 public sites, 4000+ cumulative tests — local LLM fine-tuning (LoRA/QLoRA), full-stack development and Cloudflare Tunnel ops."},
+ contact:{title:"Contact",big:"Got an idea? Let's talk",p:"Tech discussions, collaboration or any feedback — feel free to email me.",copy:"Copy Email",copied:"Email copied ✓",resumeBtn:"Download Résumé (Word)",resumeToast:"Résumé exported ✓",
   social:"Social",socialSub:"Fellow builders welcome — please mention how you found me.",open:"Open",send:"Email",
   pf:{github:"GitHub",qq:"QQ",wechat:"WeChat",line:"LINE",douyin:"Douyin",ig:"Instagram",gmail:"Gmail"}},
  fun:{title:"Games & Movies",sub:"Beyond code: what I play and what I love to watch.",games:"🎮 Now Playing",films:"🎬 Favorites",gameBadge:"Gaming",movie:"Movie",video:"Video",note:"Post",copyId:"Copy ID",idCopied:"ID copied ✓",watch:"Watch",
@@ -547,7 +575,8 @@ const I18N = {
    w19:["中央フィードバックハブ","全サイトのフィードバック集中収集：13サイトの💬フローティング入口を1行で接続、5言語投稿+12桁照会コードで進捗追跡；個人センターはアカウント登録で投稿を紐付け・未読バッジ・10分以内の編集撤回・エクスポート；管理コンソールは返信/一括処理/メモ/トレンドSVG/監査ログ/30日ゴミ箱/スクリーンショットライトボックス；外部サイトミラー集約+デスクトップトーストとMOSS音声通知、Nodeネイティブ零依存+SQLite WAL、テスト262件。"],
    w20:["サイトセキュリティ健診センター","ローカル15サイトのセキュリティ巡回プラットフォーム：ブラックボックス無害探査+ホワイトボックス静的ルール、修復ゲート（バックアップ→diffプレビュー→承認→自動再スキャン、一括ロールバック）；ファイアウォール監査と承認BAN、デュアルウイルス対策状態+静的シグネチャ+ソースSHA256完全性ベースライン、アップロード監視/ログインブルートフォース分析/秘密鍵スキャン/CSPグレーディング/OSV依存監査/GitHub漏洩ゲート（19リポジトリ0アラート）；スコアトレンド+週次比較+ゼロ依存xlsxレポート、毎週健診+4時間巡回+日曜深部スキャン、370アサーション。"],
    w21:["健診センターモバイルアラートApp","純ネイティブAndroidアラートクライアント（WebViewゼロ・サードパーティゼロ、53.8KB APK）+専用公開トンネルのTokenゲートウェイ：フォアグラウンドサービス巡回+ウォーターマーク通知（履歴再通知なし）、高危heads-upは通知タップで直行、単件/一括処理済みマークをセンターへ書き戻し、オフラインキャッシュ+起動時自動開始；Android 14エミュレータで全フロー実測、ゲートウェイ34+ロジック37計71テスト。"]}},
- contact:{title:"連絡先",big:"アイデアがありますか？",p:"技術交流・協力・ご意見など、お気軽にメールください。",copy:"メールをコピー",copied:"コピーしました ✓",
+ seo:{desc:"葉宥宏（Ye You-Hong）の個人サイト：AIアーキテクチャエンジニア・情報管理学科大学生。21の自作プロジェクト、13の公開サイト、累計4000+テスト。ローカルLLM微調整（LoRA/QLoRA）、フルスタック開発、Cloudflare Tunnel運用の実践。"},
+ contact:{title:"連絡先",big:"アイデアがありますか？",p:"技術交流・協力・ご意見など、お気軽にメールください。",copy:"メールをコピー",copied:"コピーしました ✓",resumeBtn:"履歴書を出力 (Word)",resumeToast:"履歴書を出力しました ✓",
   social:"SNS・連絡先",socialSub:"技術仲間歓迎。追加時は一言そえてください。",open:"開く",send:"メール送信",
   pf:{github:"GitHub",qq:"QQ",wechat:"WeChat",line:"LINE",douyin:"抖音（Douyin）",ig:"Instagram",gmail:"Gmail"}},
  fun:{title:"ゲームと映画",sub:"コードのもう一つの面：プレイ中のゲームとお気に入りの映像コレクション。",games:"🎮 プレイ中",films:"🎬 お気に入り",gameBadge:"ゲーム",movie:"映画",video:"動画",note:"投稿",copyId:"IDをコピー",idCopied:"IDをコピーしました ✓",watch:"見る",
@@ -599,7 +628,8 @@ const I18N = {
    w19:["중앙 피드백 허브","전 사이트 피드백 중앙 수집: 13개 사이트 💬 플로팅 입구 한 줄 연동, 5개 언어 제출+12자리 조회 코드 진행 추적; 개인 센터 등록 연결+미읽음 배지+10분 편집 철회+내보내기; 관리 콘솔 답변/일괄 처리/메모/추세 SVG/감사 로그/30일 휴지통/스크린샷 라이트박스; 외부 사이트 미러 수집+데스크톱 토스트와 MOSS 음성 알림, Node 네이티브 무의존+SQLite WAL, 테스트 262개."],
    w20:["웹사이트 보안 검진 센터","로컬 15개 사이트 보안 순찰 플랫폼: 블랙박스 무해 탐지+화이트박스 정적 규칙, 수정 게이트(백업→diff 미리보기→승인→자동 재스캔, 일괄 롤백); 방화벽 감사와 승인 차단, 듀얼 백신 상태+정적 시그니처+소스 SHA256 무결성 기준선, 업로드 감시/로그인 무차별 대입 분석/비밀키 스캔/CSP 등급/OSV 의존성 감사/GitHub 유출 게이트(19개 저장소 0 알림); 점수 추세+주간 비교+무의존 xlsx 보고서, 주간 검진+4시간 순찰+일요일 심층 스캔, 370 어서션."],
    w21:["검진 센터 모바일 알림 앱","순수 네이티브 Android 알림 클라이언트(WebView 제로·서드파티 제로, 53.8KB APK)+전용 공개 터널 토큰 게이트웨이: 포그라운드 서비스 폴링+수위 알림(과거 재알림 없음), 고위험 heads-up 알림 탭 바로 가기, 단건/일괄 처리 완료 표시를 센터에 기록, 오프라인 캐시+부팅 자동 시작; Android 14 에뮬레이터 전 과정 실측, 게이트웨이 34+로직 37 총 71 테스트."]}},
- contact:{title:"연락처",big:"아이디어가 있으신가요?",p:"기술 교류·협업·제안 등 무엇이든 이메일로 연락 주세요.",copy:"이메일 복사",copied:"복사되었습니다 ✓",
+ seo:{desc:"예유홍(Ye You-Hong)의 개인 홈페이지: AI 아키텍처 엔지니어이자 정보관리학과 대학생. 자체 구축 프로젝트 21개, 공개 사이트 13개, 누적 테스트 4000+ — 로컬 LLM 파인튜닝(LoRA/QLoRA), 풀스택 개발, Cloudflare Tunnel 운영 실천."},
+ contact:{title:"연락처",big:"아이디어가 있으신가요?",p:"기술 교류·협업·제안 등 무엇이든 이메일로 연락 주세요.",copy:"이메일 복사",copied:"복사되었습니다 ✓",resumeBtn:"이력서 내보내기 (Word)",resumeToast:"이력서를 내보냈습니다 ✓",
   social:"소셜 계정",socialSub:"기술 동호인 환영 — 추가 시 출처를 남겨 주세요.",open:"열기",send:"메일 보내기",
   pf:{github:"GitHub",qq:"QQ",wechat:"위챗",line:"LINE",douyin:"더우인",ig:"Instagram",gmail:"Gmail"}},
  fun:{title:"게임과 영화",sub:"코드 밖의 또 다른 면: 플레이 중인 게임과 좋아하는 영상 컬렉션.",games:"🎮 플레이 중",films:"🎬 최애",gameBadge:"게임",movie:"영화",video:"영상",note:"게시물",copyId:"ID 복사",idCopied:"ID 복사됨 ✓",watch:"보기",
@@ -709,6 +739,12 @@ function render(){
   const L = I18N[LANG];
   document.documentElement.lang = LANG;
   document.title = L.hero.name + " · " + L.hero.roles[0];
+  const setMeta=(sel,v)=>{const el=document.querySelector(sel);if(el)el.setAttribute("content",v);};
+  setMeta('meta[name="description"]', L.seo.desc);
+  setMeta('meta[property="og:title"]', document.title);
+  setMeta('meta[property="og:description"]', L.seo.desc);
+  setMeta('meta[name="twitter:title"]', document.title);
+  setMeta('meta[name="twitter:description"]', L.seo.desc);
   document.querySelectorAll("[data-i18n]").forEach(el=>{
     const v = t(el.getAttribute("data-i18n"));
     if(/<b>/.test(v)) el.innerHTML = v; else el.textContent = v;
@@ -889,6 +925,35 @@ function paintStatusDots(){
 fetch("/api/status").then(r=>r.ok?r.json():null).then(j=>{
   if(j&&j.sites){ STATUS=j.sites; paintStatusDots(); }
 }).catch(()=>{});
+
+/* ================= resume export (Word) ================= */
+$("#resumeBtn").addEventListener("click", ()=>{
+  const L = I18N[LANG];
+  const skills = L.skills.cats.map(c=>"<h3>"+esc(c[0]+" "+c[1])+"</h3><p>"+c[2].map(esc).join(" · ")+"</p>").join("");
+  const works = WORK_META.map(m=>{
+    const w = L.works.list[m[0]];
+    const brief = w[1].length>120 ? w[1].slice(0,120)+"…" : w[1];
+    const links = [m[4],m[5]].filter(Boolean).map(u=>'<a href="'+u+'">'+esc(u)+"</a>").join(" · ");
+    return "<h3>"+esc(m[1]+" "+w[0])+"</h3><p>"+esc(brief)+"</p><p>"+m[2].map(esc).join(" · ")+(links?"<br>"+links:"")+"</p>";
+  }).join("");
+  const doc = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>'+esc(L.hero.name)+'</title><!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View></w:WordDocument></xml><![endif]--><style>body{font-family:"Microsoft JhengHei","Segoe UI",sans-serif;font-size:11pt;line-height:1.6}h1{font-size:20pt;color:#0891b2}h2{font-size:14pt;color:#0891b2;border-bottom:1px solid #ccc;margin-top:18pt}h3{font-size:12pt;margin:8pt 0 2pt}p{margin:2pt 0}</style></head><body>'
+    + "<h1>"+esc(L.hero.name)+"</h1>"
+    + "<p>"+esc(L.hero.roles[0])+" · "+esc(L.about.tl[0][0])+"<br>yeyh0424@qq.com · https://about.zzurvanaes.info · https://github.com/yeyh0424</p>"
+    + "<h2>"+esc(L.skills.title)+"</h2>"+skills
+    + "<h2>"+esc(L.works.title)+"</h2>"+works
+    + "<p style='color:#888;font-size:9pt;margin-top:16pt'>"+esc(L.hero.name)+" · "+new Date().toISOString().slice(0,10)+" · https://about.zzurvanaes.info</p>"
+    + "</body></html>";
+  const blob = new Blob(["\ufeff"+doc], {type:"application/msword"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = L.hero.name + "-resume.doc";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 5000);
+  const toast = $("#toast");
+  toast.textContent = L.contact.resumeToast;
+  toast.classList.add("show");
+  setTimeout(()=>toast.classList.remove("show"), 2000);
+});
 
 /* ================= particle network ================= */
 (function(){
