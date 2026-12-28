@@ -145,6 +145,17 @@ section{max-width:1100px;margin:0 auto;padding:84px 20px}
 .work-links{display:flex;gap:18px;flex-wrap:wrap;margin-top:auto}
 .work-link.gh{color:var(--muted)}
 .work-link.gh:hover{color:var(--accent)}
+.work-filters{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 20px}
+.wf-btn{display:inline-flex;align-items:center;gap:7px;padding:7px 16px;border-radius:99px;border:1px solid var(--card-border);background:var(--chip);color:var(--muted);font-size:13px;cursor:pointer;transition:.2s;font-family:inherit}
+.wf-btn:hover{color:var(--text);border-color:var(--accent)}
+.wf-btn.active{color:var(--accent);border-color:var(--accent);background:var(--glow)}
+.wf-n{font-size:11.5px;opacity:.75}
+.dot{width:9px;height:9px;border-radius:50%;flex:none;background:#64748b}
+.dot.up{background:#34d399;box-shadow:0 0 6px #34d39988}
+.dot.down{background:#f87171;box-shadow:0 0 6px #f8717188}
+.work-desc.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.work.expanded .work-desc.clamp{display:block;-webkit-line-clamp:unset}
+.work-more{align-self:flex-start}
 .fun-sub{font-size:15px;color:var(--accent);letter-spacing:2px;margin:30px 0 16px}
 .fun-sub:first-of-type{margin-top:0}
 .badge.game{color:var(--accent);border:1px solid var(--card-border);background:var(--chip)}
@@ -289,6 +300,13 @@ footer{border-top:1px solid var(--card-border);padding:26px 20px;text-align:cent
     <h2 data-i18n="works.title"></h2><div class="bar"></div>
     <p style="color:var(--muted);font-size:14px;margin-top:10px" data-i18n="works.sub"></p>
   </div>
+  <div class="work-filters" id="workFilters">
+    <button class="wf-btn active" data-filter="all"><span data-i18n="works.fAll"></span><span class="wf-n mono"></span></button>
+    <button class="wf-btn" data-filter="public"><span data-i18n="works.fPublic"></span><span class="wf-n mono"></span></button>
+    <button class="wf-btn" data-filter="local"><span data-i18n="works.fLocal"></span><span class="wf-n mono"></span></button>
+    <button class="wf-btn" data-filter="ai"><span data-i18n="works.fAi"></span><span class="wf-n mono"></span></button>
+    <button class="wf-btn" data-filter="fun"><span data-i18n="works.fFun"></span><span class="wf-n mono"></span></button>
+  </div>
   <div class="work-grid" id="workGrid"></div>
 </section>
 
@@ -350,6 +368,7 @@ const I18N = {
   radar:"能力雷达",radarNote:"自评估 · 满分 100 · 基于项目实践"},
  works:{title:"作品集",sub:"以下均为本机自建项目：设计、开发、测试、部署、运维全程独立完成。带「公网」标记的站点可直接访问。",
   public:"公网",protected:"访问码",local:"本机",visit:"访问站点",repo:"GitHub 仓库",
+  fAll:"全部",fPublic:"公网",fLocal:"本机",fAi:"AI",fFun:"游戏工具",more:"展开 ▾",less:"收起 ▴",up:"在线",down:"离线",unknown:"状态未知",
   list:{
    w1:["Python 代码发布网站","FastAPI + Pyodide 浏览器内运行 Python：1000 段示例、180 个模块、25 种字体、五语界面。"],
    w2:["问卷平台","150 种题型、300 套模板、十一语界面（含阿拉伯语 RTL）、测验自动判分、本地 AI 出题、审核与发布安全机制。"],
@@ -401,6 +420,7 @@ const I18N = {
   radar:"能力雷達",radarNote:"自評估 · 滿分 100 · 基於專案實踐"},
  works:{title:"作品集",sub:"以下均為本機自建專案：設計、開發、測試、部署、維運全程獨立完成。帶「公網」標記的站點可直接訪問。",
   public:"公網",protected:"訪問碼",local:"本機",visit:"訪問站點",repo:"GitHub 倉庫",
+  fAll:"全部",fPublic:"公網",fLocal:"本機",fAi:"AI",fFun:"遊戲工具",more:"展開 ▾",less:"收起 ▴",up:"在線",down:"離線",unknown:"狀態未知",
   list:{
    w1:["Python 程式碼發布網站","FastAPI + Pyodide 瀏覽器內運行 Python：1000 段示例、180 個模組、25 種字體、五語介面。"],
    w2:["問卷平台","150 種題型、300 套模板、十一語介面（含阿拉伯語 RTL）、測驗自動判分、本地 AI 出題、審核與發布安全機制。"],
@@ -452,6 +472,7 @@ const I18N = {
   radar:"Capability Radar",radarNote:"Self-assessed · out of 100 · grounded in shipped projects"},
  works:{title:"Projects",sub:"All projects below are self-built on my own machine — design, development, testing, deployment and operations done independently. Sites marked \"Public\" are directly accessible.",
   public:"Public",protected:"Access Code",local:"Local",visit:"Visit Site",repo:"GitHub Repo",
+  fAll:"All",fPublic:"Public",fLocal:"Local",fAi:"AI",fFun:"Games & Tools",more:"More ▾",less:"Less ▴",up:"Online",down:"Offline",unknown:"Status unknown",
   list:{
    w1:["Python Code Hub","FastAPI + Pyodide running Python in the browser: 1,000 examples, 180 modules, 25 fonts, 5-language UI."],
    w2:["Polls Platform","150 question types, 300 templates, 11 languages (incl. Arabic RTL), auto-graded quizzes, local AI generation, review & publishing safeguards."],
@@ -503,6 +524,7 @@ const I18N = {
   radar:"スキルレーダー",radarNote:"自己評価・100点満点・プロジェクト実績に基づく"},
  works:{title:"作品集",sub:"以下はすべて自分のマシンで構築したプロジェクトです。設計・開発・テスト・デプロイ・運用をすべて独立完成。「公開」マークのサイトは直接アクセスできます。",
   public:"公開",protected:"アクセスコード",local:"ローカル",visit:"サイトへ",repo:"GitHub リポジトリ",
+  fAll:"すべて",fPublic:"公開",fLocal:"ローカル",fAi:"AI",fFun:"ゲーム・ツール",more:"展開 ▾",less:"閉じる ▴",up:"オンライン",down:"オフライン",unknown:"状態不明",
   list:{
    w1:["Pythonコード公開サイト","FastAPI + Pyodideでブラウザ内Python実行：1,000例・180モジュール・25フォント・5言語UI。"],
    w2:["アンケートプラットフォーム","150問型・300テンプレート・11言語（アラビア語RTL含む）・自動採点・ローカルAI出題・審査と公開保護。"],
@@ -554,6 +576,7 @@ const I18N = {
   radar:"역량 레이더",radarNote:"자기 평가 · 100점 만점 · 프로젝트 실전 기반"},
  works:{title:"작품집",sub:"아래는 모두 제 컴퓨터에서 직접 구축한 프로젝트입니다. 설계·개발·테스트·배포·운영 전 과정을 독립적으로 완성했습니다. 「공개」 표시 사이트는 바로 접속 가능합니다.",
   public:"공개",protected:"접근 코드",local:"로컬",visit:"사이트 방문",repo:"GitHub 저장소",
+  fAll:"전체",fPublic:"공개",fLocal:"로컬",fAi:"AI",fFun:"게임·도구",more:"펼치기 ▾",less:"접기 ▴",up:"온라인",down:"오프라인",unknown:"상태 불명",
   list:{
    w1:["Python 코드 사이트","FastAPI + Pyodide 브라우저 내 Python 실행: 예제 1,000개·모듈 180개·폰트 25종·5개 언어 UI."],
    w2:["설문 플랫폼","문항 유형 150종·템플릿 300종·11개 언어(아랍어 RTL 포함)·자동 채점·로컬 AI 출제·심사 및 게시 보호."],
@@ -616,6 +639,8 @@ const WORK_META = [
  ["w20","🛡️",["Node.js","15-site scan","370 tests"],"local",null,null],
  ["w21","📱",["Android native","Token gateway","71 tests"],"local",null,null]
 ];
+/* 筛选分类：AI 相关 / 游戏工具（公网/本机由 WORK_META status 判定） */
+const WORK_CATS = { ai:["w2","w3","w8","w11","w12","w13","w16"], fun:["w6","w10","w15","w17"] };
 const SKILL_COUNT = 6;
 /* 雷达自评估（与 skills.cats 顺序对应：AI/后端/前端/运维/自动化/安全） */
 const SKILL_LEVELS = [92, 90, 85, 93, 88, 80];
@@ -723,11 +748,15 @@ function render(){
   $("#workGrid").innerHTML = WORK_META.map(([id,ic,tags,status,url,repo])=>{
     const [name,desc] = L.works.list[id];
     const badge = `<span class="badge ${status}">${esc(L.works[status])}</span>`;
+    const dot = url ? `<span class="dot unknown" data-host="${new URL(url).host}" title="${esc(L.works.unknown)}"></span>` : "";
     const link = url ? `<a class="work-link" href="${url}" target="_blank" rel="noopener">${esc(L.works.visit)}</a>` : "";
     const gh = repo ? `<a class="work-link gh" href="${repo}" target="_blank" rel="noopener">🐙 ${esc(L.works.repo)}</a>` : "";
-    return `<div class="card work reveal">
-      <div class="work-top"><div class="wic">${ic}</div><h3>${esc(name)}</h3>${badge}</div>
-      <p>${esc(desc)}</p>
+    const long = desc.length > 160;
+    const cats = status + (WORK_CATS.ai.includes(id)?" ai":"") + (WORK_CATS.fun.includes(id)?" fun":"");
+    return `<div class="card work reveal" data-id="${id}" data-cats="${cats}">
+      <div class="work-top"><div class="wic">${ic}</div><h3>${esc(name)}</h3>${badge}${dot}</div>
+      <p class="work-desc${long?" clamp":""}">${esc(desc)}</p>
+      ${long?`<button class="btn btn-o btn-sm work-more" data-more="${id}" aria-expanded="false">${esc(L.works.more)}</button>`:""}
       <div class="chips">${tags.map(x=>`<span class="chip mono">${esc(x)}</span>`).join("")}</div>${link||gh?`<div class="work-links">${link}${gh}</div>`:""}</div>`;
   }).join("");
   /* games & films */
@@ -759,6 +788,8 @@ function render(){
       <div class="work-top"><div class="wic">${ic}</div><h3>${esc(L.contact.pf[id])}</h3></div>
       ${rows}${link}</div>`;
   }).join("");
+  applyWorkFilter();
+  paintStatusDots();
   observeReveals();
   restartTyper();
 }
@@ -819,6 +850,45 @@ document.addEventListener("click", e=>{
   const b = e.target.closest("[data-copy]");
   if(b) copyValue(b.getAttribute("data-copy"));
 });
+
+/* ================= works filter / collapse / status dots ================= */
+let WORK_FILTER = "all";
+function applyWorkFilter(){
+  document.querySelectorAll("#workGrid .work").forEach(c=>{
+    const cats = c.getAttribute("data-cats").split(" ");
+    const show = WORK_FILTER==="all" || (WORK_FILTER==="public" ? !cats.includes("local") : cats.includes(WORK_FILTER));
+    c.style.display = show ? "" : "none";
+  });
+}
+$("#workFilters").addEventListener("click", e=>{
+  const b = e.target.closest("[data-filter]"); if(!b) return;
+  WORK_FILTER = b.getAttribute("data-filter");
+  document.querySelectorAll("#workFilters .wf-btn").forEach(x=>x.classList.toggle("active", x===b));
+  applyWorkFilter();
+});
+(function(){
+  const n = { all: WORK_META.length, public: WORK_META.filter(w=>w[3]!=="local").length, local: WORK_META.filter(w=>w[3]==="local").length, ai: WORK_CATS.ai.length, fun: WORK_CATS.fun.length };
+  document.querySelectorAll("#workFilters .wf-btn").forEach(b=>{ b.querySelector(".wf-n").textContent = n[b.getAttribute("data-filter")]; });
+})();
+$("#workGrid").addEventListener("click", e=>{
+  const b = e.target.closest("[data-more]"); if(!b) return;
+  const open = b.closest(".work").classList.toggle("expanded");
+  b.textContent = open ? I18N[LANG].works.less : I18N[LANG].works.more;
+  b.setAttribute("aria-expanded", open);
+});
+let STATUS = null;
+function paintStatusDots(){
+  if(!STATUS) return;
+  const L = I18N[LANG];
+  document.querySelectorAll("#workGrid .dot").forEach(d=>{
+    const v = STATUS[d.getAttribute("data-host")];
+    d.className = "dot " + (v===true?"up":v===false?"down":"unknown");
+    d.title = v===true?L.works.up:v===false?L.works.down:L.works.unknown;
+  });
+}
+fetch("/api/status").then(r=>r.ok?r.json():null).then(j=>{
+  if(j&&j.sites){ STATUS=j.sites; paintStatusDots(); }
+}).catch(()=>{});
 
 /* ================= particle network ================= */
 (function(){

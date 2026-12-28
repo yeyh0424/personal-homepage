@@ -16,7 +16,7 @@ const SECURITY = {
   'X-Content-Type-Options': 'nosniff',
   'X-Frame-Options': 'DENY',
   'Referrer-Policy': 'no-referrer',
-  'Content-Security-Policy': "default-src 'none'; script-src 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://cloudflareinsights.com; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
+  'Content-Security-Policy': "default-src 'none'; script-src 'unsafe-inline' https://static.cloudflareinsights.com https://feedback.zzurvanaes.info; style-src 'unsafe-inline' https://feedback.zzurvanaes.info; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com https://feedback.zzurvanaes.info; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=()'
 };
 
@@ -58,6 +58,28 @@ function loadAvatar() {
 
 function isHttps(req) { return (req.headers['x-forwarded-proto'] || '').split(',')[0].trim() === 'https'; }
 
+// 作品卡狀態燈：探測各公網站健康端點（與巡檢 check-external-health 同端點；
+// 訪問碼三站走網關 /_test_access）。5 分鐘快取，並發探測共享同一輪結果。
+const STATUS_SITES = [
+  ['zzurvanaes.info', '/api/health'], ['polls.zzurvanaes.info', '/api/health'], ['chat.zzurvanaes.info', '/api/health'],
+  ['ledger.zzurvanaes.info', '/api/health'], ['tree.zzurvanaes.info', '/api/health'], ['qr.zzurvanaes.info', '/api/health'],
+  ['umbrella.zzurvanaes.info', '/_test_access'], ['newsdocs.zzurvanaes.info', '/_test_access'], ['aias.zzurvanaes.info', '/_test_access'],
+  ['tarot.zzurvanaes.info', '/api/health'], ['newyear.zzurvanaes.info', '/api/health'], ['snake.zzurvanaes.info', '/api/health'],
+  ['mbti.zzurvanaes.info', '/api/health'], ['life.zzurvanaes.info', '/api/health'], ['order.zzurvanaes.info', '/api/health'],
+  ['feedback.zzurvanaes.info', '/api/health']
+];
+let statusCache = { ts: 0, sites: null, pending: null };
+async function probeStatus() {
+  const entries = await Promise.all(STATUS_SITES.map(async ([host, p]) => {
+    try {
+      const r = await fetch('https://' + host + p, { redirect: 'manual', signal: AbortSignal.timeout(8000) });
+      await r.arrayBuffer();
+      return [host, r.status >= 200 && r.status < 400];
+    } catch (e) { return [host, false]; }
+  }));
+  return Object.fromEntries(entries);
+}
+
 const server = http.createServer((req, res) => {
   const url = new URL(req.url, 'http://localhost');
 
@@ -79,6 +101,26 @@ const server = http.createServer((req, res) => {
     const body = JSON.stringify({ ok: true, service: 'profile-site' });
     res.writeHead(200, Object.assign({ 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }, base));
     return res.end(req.method === 'HEAD' ? undefined : body);
+  }
+
+  if (url.pathname === '/api/status') {
+    const send = sites => {
+      const body = JSON.stringify({ ts: statusCache.ts, sites });
+      res.writeHead(200, Object.assign({ 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }, base));
+      res.end(req.method === 'HEAD' ? undefined : body);
+    };
+    if (statusCache.sites && Date.now() - statusCache.ts < 300000) return send(statusCache.sites);
+    if (!statusCache.pending) {
+      statusCache.pending = probeStatus().then(sites => {
+        statusCache = { ts: Date.now(), sites, pending: null };
+        return sites;
+      }).catch(() => {
+        statusCache.pending = null;
+        return statusCache.sites || Object.fromEntries(STATUS_SITES.map(([h]) => [h, null]));
+      });
+    }
+    statusCache.pending.then(send);
+    return;
   }
 
   if (url.pathname === '/favicon.svg') {
